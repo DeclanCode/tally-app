@@ -329,7 +329,7 @@
       "project manager",
       "programme manager",
       "digital transformation",
-      "ict manager",
+      "governance",
       "continuous improvement"
     ],
     "remotive_categories": [
@@ -340,7 +340,7 @@
       "business_analysis",
       "engineering_management"
     ],
-    "location_preference": "Christchurch, Canterbury (Hybrid / Contract / Part-Time) & New Zealand Remote",
+    "location_preference": "Christchurch, Canterbury (Part-Time / Short-Term Contract / Hybrid) & NZ Remote",
     "cv_data": {
       "full_name": "Digital Transformation & Change Leader",
       "headline": "DIGITAL TRANSFORMATION, CHANGE MANAGEMENT (PROSCI) & ICT LEADER",
@@ -383,6 +383,8 @@
       ]
     },
     "cc_email": "declanjcooke@gmail.com",
-    "cc_until": "2027-03-31"
+    "cc_until": "2027-03-31",
+    "prefer_part_time_short_term": true,
+    "ranking_notes": "ABSOLUTE TOP PRIORITY: Part-time roles (2-4 days/week), short-term contracts (1-6 months), fractional/advisory, governance, or flexible project/change roles ideal for a highly experienced 20+ year leader winding down toward retirement. Strongly boost part-time and short-term contract roles into the Top 3 Picks (+15 to +25 points). Downgrade or mark is_relatable=false for intense full-time permanent roles or 12+ month full-time on-site grinds."
   }
 ]

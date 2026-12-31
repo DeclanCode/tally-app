@@ -387,6 +387,15 @@ def fetch_jobs_for_profile(user_profile):
     except Exception:
         pass
 
+    if user_profile.get("prefer_part_time_short_term"):
+        def _pt_priority(item):
+            text = f"{item.get('title','')} {item.get('employment_type','')} {item.get('location','')} {item.get('description','')[:400]}".lower()
+            is_pt = 1 if any(k in text for k in ["part time", "part-time", "parttime", "fractional", "3 days", "4 days", "2 days", "20 hours", "24 hours", "30 hours"]) else 0
+            is_short = 1 if any(k in text for k in ["short term", "short-term", "3 month", "3-month", "4 month", "6 month", "6-month", "contract", "temp", "advisory"]) else 0
+            is_seek = 1 if item.get("source") == "SEEK NZ" else 0
+            return (is_pt, is_seek, is_short)
+        candidates.sort(key=_pt_priority, reverse=True)
+
     return candidates
 
 
@@ -404,6 +413,7 @@ def rank_radar_jobs_for_profile(user_profile, candidates, api_key):
             "title": c["title"],
             "company": c["company"],
             "location": c["location"],
+            "employment_type": c.get("employment_type", ""),
             "source": c["source"],
             "description_excerpt": c["description"][:1500]
         }
@@ -418,13 +428,16 @@ def rank_radar_jobs_for_profile(user_profile, candidates, api_key):
         "target_roles": user_profile.get("target_roles")
     }
 
+    ranking_notes = user_profile.get("ranking_notes", "")
+    extra_instructions = f"\nSpecial Priority & Preferences:\n{ranking_notes}\n" if ranking_notes else ""
+
     prompt = f"""You are an AI Career Radar scoring job listings for {user_profile['cv_data'].get('full_name')}.
 
 Candidate Profile:
 {json.dumps(cv_summary, indent=2)}
 
 Location Preference: {user_profile.get('location_preference', 'New Zealand / Remote')}
-
+{extra_instructions}
 Task:
 Evaluate each job below and return:
 - `nz_eligible` (bool): True if open to New Zealand, APAC, Global/Worldwide, or flexible remote contractors. False only if strictly locked to US-only W2 or UK-only.
